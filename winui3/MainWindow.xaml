@@ -31,13 +31,30 @@
                         PaneClosing="RootNavigation_PaneClosing"
                         DisplayModeChanged="RootNavigation_DisplayModeChanged">
             <NavigationView.Resources>
-                <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF18212E" />
-                <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF18212E" />
+                <ResourceDictionary>
+                    <ResourceDictionary.ThemeDictionaries>
+                        <ResourceDictionary x:Key="Dark">
+                            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF18212E" />
+                            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF18212E" />
+                            <SolidColorBrush x:Key="WindowedPaneToggleBackground" Color="#80333B48" />
+                        </ResourceDictionary>
+                        <ResourceDictionary x:Key="Light">
+                            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FFF3F5F8" />
+                            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FFF3F5F8" />
+                            <SolidColorBrush x:Key="WindowedPaneToggleBackground" Color="#B3E1E6ED" />
+                        </ResourceDictionary>
+                        <ResourceDictionary x:Key="HighContrast">
+                            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                            <SolidColorBrush x:Key="WindowedPaneToggleBackground" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                        </ResourceDictionary>
+                    </ResourceDictionary.ThemeDictionaries>
                 <Style x:Key="WindowedPaneToggleButtonStyle" TargetType="Button"
                        BasedOn="{StaticResource PaneToggleButtonStyle}">
-                    <Setter Property="Background" Value="#80333B48" />
+                    <Setter Property="Background" Value="{ThemeResource WindowedPaneToggleBackground}" />
                     <Setter Property="CornerRadius" Value="8" />
                 </Style>
+                </ResourceDictionary>
             </NavigationView.Resources>
             <NavigationView.MenuItems>
                 <NavigationViewItem Content="navigation.overview" Tag="overview">

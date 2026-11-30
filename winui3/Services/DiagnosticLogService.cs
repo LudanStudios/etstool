@@ -53,6 +53,9 @@ public static class DiagnosticLogService
 
     public static async Task<ContentDialogResult> ShowDialogAsync(ContentDialog dialog, string eventName = "ui.dialog")
     {
+        // Dialogs live in a popup layer and do not reliably inherit the window theme.
+        if (dialog.XamlRoot?.Content is FrameworkElement root)
+            dialog.RequestedTheme = root.ActualTheme;
         LocalizationService.Current.Apply(dialog);
         string rawTitle = dialog.Title?.ToString() ?? string.Empty;
         string title = string.IsNullOrWhiteSpace(rawTitle) ? "untitled" : Clean(rawTitle, 100);
